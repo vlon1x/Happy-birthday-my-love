@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днём Рождения! ❤️</title>
+    <style>
+        @import url('https://googleapis.com');
+
+        :root {
+            --bg-color: #fff5f7;
+            --primary: #ff4d6d;
+            --secondary: #ff8fa3;
+            --text-dark: #2b2d42;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffe3e8 100%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Падающие сердечки на фоне */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -20px;
+            color: rgba(255, 77, 109, 0.25);
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        /* Главный экран */
+        header {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .badge {
+            background: var(--primary);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: var(--primary);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            max-width: 600px;
+            color: #555;
+            margin-bottom: 35px;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 25px rgba(255, 77, 109, 0.4);
+        }
+
+        /* Секции */
+        section {
+            margin: 70px 0;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 40px 25px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+
+        /* Таймер */
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            max-width: 500px;
+            margin: 20px auto 0;
+        }
+
+        .timer-box {
+            background: var(--bg-color);
+            padding: 15px 10px;
+            border-radius: 16px;
+        }
+
+        .timer-num {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+
+        .timer-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* Карточки */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 25px 20px;
+            border-radius: 18px;
+            border: 1px solid #ffe3e8;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Сюрприз */
+        #surprise-box {
+            display: none;
+            margin-top: 25px;
+            padding: 25px;
+            background: #fff0f3;
+            border-radius: 16px;
+            border: 2px dashed var(--primary);
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        footer {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        @media (max-width: 500px) {
+            .timer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-container" id="hearts"></div>
+
+    <div class="container">
+        <header>
+            <div class="badge">ОСОБЕННЫЙ ДЕНЬ</div>
+            <!-- ЗАМЕНИ ИМЯ НИЖЕ -->
+            <h1>С Днём Рождения,<br>моя любимая Аня! ❤️</h1>
+            <p class="subtitle">
+                Этот небольшой сайт я сделал специально для тебя, чтобы напомнить, как сильно я тебя ценю и как счастлив быть рядом с тобой.
+            </p>
+            <a href="#letter" class="btn">Открыть поздравление ↓</a>
+        </header>
+
+        <section id="letter">
+            <h2>Мои пожелания тебе</h2>
+            <p style="max-width: 620px; margin: 0 auto; font-size: 1.05rem;">
+                Желаю, чтобы твои глаза всегда светились от счастья, а каждый новый день приносил повод для улыбки. Пусть все твои мечты легко сбываются, рядом будут только искренние люди, а я всегда буду рядом, чтобы поддерживать, радовать и беречь тебя.
+            </p>
+        </section>
+
+        <section>
+            <h2>Мы вместе уже</h2>
+            <p style="font-size: 0.9rem; color: #666;">И каждая секунда с тобой — лучшая</p>
+            <div class="timer-grid">
+                <div class="timer-box">
+                    <span class="timer-num" id="days">0</span>
+                    <span class="timer-label">дней</span>
+                </div>
+                <div class="timer-box">
+                    <span class="timer-num" id="hours">0</span>
+                    <span class="timer-label">часов</span>
+                </div>
+                <div class="timer-box">
+                    <span class="timer-num" id="minutes">0</span>
+                    <span class="timer-label">минут</span>
+                </div>
+                <div class="timer-box">
+                    <span class="timer-num" id="seconds">0</span>
+                    <span class="timer-label">секунд</span>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>За что я тебя люблю</h2>
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">✨</div>
+                    <h3>Твоя улыбка</h3>
+                    <p>Она способна мгновенно поднять настроение даже в самый пасмурный день.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🌸</div>
+                    <h3>Твоя доброта</h3>
+                    <p>Рядом с тобой всегда тепло, спокойно и по-настоящему уютно.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔥</div>
+                    <h3>Твоя энергия</h3>
+                    <p>Ты вдохновляешь меня становиться лучше и двигаться вперёд каждый день.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Маленький сюрприз 🎁</h2>
+            <p style="margin-bottom: 20px;">Нажми на кнопку ниже, чтобы забрать свой подарок</p>
+            <button class="btn" onclick="openSurprise()">Нажми сюда</button>
+            <div id="surprise-box">
+                <h3>🎟️ Купон на исполнение желания</h3>
+                <p style="margin-top: 10px;">
+                    Этот купон даёт право на <strong>ужин в твоём любимом месте / вечер кино и вкусняшек</strong> (впиши свой вариант) в любой день, когда ты захочешь!
+                </p>
+            </div>
+        </section>
+
+        <footer>
+            Сделано с любовью специально для тебя ❤️
+        </footer>
+    </div>
+
+    <script>
+        // 1. УКАЖИ ДАТУ ВАШЕГО ЗНАКОМСТВА / НАЧАЛА ОТНОШЕНИЙ (Год, Месяц - 1, День)
+        // Например: new Date(2025, 4, 15) — это 15 мая 2025 года (месяцы считаются с 0: январь = 0)
+        const startDate = new Date(2025, 4, 15, 0, 0, 0);
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / 1000 / 60) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
